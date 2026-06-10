@@ -1,0 +1,28 @@
+{
+  "name": "APAC Retail Performance",
+  "dataColors": ["#13496B", "#E0792B", "#3E7CB1", "#7FA8C9", "#A9C5D8", "#5C7A91", "#C0392B", "#8E9BA6"],
+  "background": "#FFFFFF",
+  "foreground": "#1A2733",
+  "tableAccent": "#13496B",
+  "good": "#2E7D32",
+  "neutral": "#E0792B",
+  "bad": "#C0392B",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontColor": { "solid": { "color": "#1A2733" } },
+            "fontSize": 13,
+            "fontFamily": "Segoe UI Semibold",
+            "alignment": "left"
+          }
+        ],
+        "background": [ { "show": false } ],
+        "border": [ { "show": false } ],
+        "categoryAxis": [ { "gridlineShow": false } ],
+        "valueAxis": [ { "gridlineShow": false } ]
+      }
+    }
+  }
+}
