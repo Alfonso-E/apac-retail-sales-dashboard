@@ -105,9 +105,14 @@ Right-click any brand → **Drill through → Brand Detail** for a product-level
 ├── scripts/      SQL: exploration + fact/dimension views
 ├── dax/          DAX measure catalog
 ├── dashboard/    Power BI .pbix file
+├── docs/         build process & decision log
 ├── assets/       screenshots
 └── theme.json    Power BI report theme
 ```
+
+> 📓 **How it was built:** see [`docs/PROCESS.md`](docs/PROCESS.md) for the full decision
+> log — how the business questions were formed, the data-driven reframe to APAC, and the
+> bugs caught during validation.
 
 ---
 
