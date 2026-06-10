@@ -66,13 +66,19 @@ FROM cleaned;
 -- WINDOW FUNCTION: MIN(created_at) OVER (PARTITION BY user_id) computes each
 -- customer's earliest order WITHOUT collapsing rows (unlike GROUP BY). We then
 -- use SELECT DISTINCT to keep one row per customer.
+--
+-- IMPORTANT: filter to VALID sales (exclude Cancelled/Returned) so this view counts
+-- the SAME population as the revenue/customer measures. Without this, a customer whose
+-- first order was cancelled is flagged "new" in a year they have no valid sale, which
+-- makes Returning Customers (= Total - New) go negative.
 -- ------------------------------------------------------------
 CREATE OR REPLACE VIEW `YOUR_PROJECT.retail.vw_customer_first_order` AS
-WITH purchases AS (
+WITH valid_purchases AS (
   SELECT user_id, created_at
   FROM `bigquery-public-data.thelook_ecommerce.order_items`
+  WHERE status NOT IN ('Cancelled', 'Returned')   -- align with is_valid_sale
 )
 SELECT DISTINCT
   user_id,
-  MIN(created_at) OVER (PARTITION BY user_id) AS first_purchase_at
-FROM purchases;
+  MIN(created_at) OVER (PARTITION BY user_id) AS first_purchase_at  -- first VALID purchase
+FROM valid_purchases;
