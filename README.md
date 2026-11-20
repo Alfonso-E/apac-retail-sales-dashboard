@@ -1,9 +1,15 @@
 # APAC Retail Sales Performance Dashboard
 
-A Power BI dashboard analyzing regional sales performance for a global e-commerce
-retailer, built on Google BigQuery with a SQL data model and DAX measures.
+A Power BI dashboard analyzing regional sales performance for a fictional global
+e-commerce retailer, built on Google BigQuery with a SQL data model and DAX measures.
 
-> **Headline finding:** APAC is the retailer's largest market — **China alone
+> **Note on the data:** this project uses Google's public **synthetic**
+> `thelook_ecommerce` dataset. The retailer, customers and orders are generated, not
+> real, so the numbers below describe this dataset, not a real business or market.
+> The point of the project is the pipeline: SQL views, a star schema, DAX measures, and
+> validating the numbers.
+
+> **Headline finding (in this dataset):** APAC is the retailer's largest market — **China alone
 > (33.8K customers) exceeds the United States (22.8K)** — and APAC drives **~43% of
 > total revenue**, ahead of the Americas and Europe.
 
@@ -23,6 +29,9 @@ This dashboard answers:
 - Who are the **top customers**, and what is the **repeat-purchase rate**?
 
 ## Key insights
+
+These come from synthetic data, so read them as what the dashboard surfaces, not as
+real-world market facts.
 
 1. **APAC is the #1 market** — ~43% of the $8.1M in valid revenue, ahead of the Americas
    (~$3M) and Europe (~$1.5M), led by China as the single largest country.
